@@ -1,0 +1,15 @@
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  typescript: {
+    ignoreBuildErrors: true,
+  },
+  images: {
+    unoptimized: true,
+  },
+  allowedDevOrigins: ['dashboard.localhost'],
+  experimental: {
+    serverActions: { bodySizeLimit: '4mb' },
+  },
+}
+
+export default nextConfig

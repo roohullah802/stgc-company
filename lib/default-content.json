@@ -1,0 +1,480 @@
+{
+  "settings": {
+    "phone": "+971 50 413 3455",
+    "phone2": "+971 50 639 0295",
+    "whatsapp": "971506390295",
+    "email": "info@stgcuae.com",
+    "address": "M37/M39, Abu Dhabi, UAE",
+    "hours": "Sun - Thu: 8AM - 6PM",
+    "heroBadge": "Trusted Across the UAE",
+    "heroTitle": "Reliable Transport &",
+    "heroHighlight": "Contracting Solutions",
+    "heroTitleEnd": "Across the UAE",
+    "heroText": "From foundation to finish — we move, we build, we clear. STGC delivers safe, efficient, and professional services in logistics, demolition, and industrial operations across the UAE.",
+    "heroImage": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1600&auto=format&fit=crop",
+    "stats": [
+      {
+        "value": "5+",
+        "label": "Years Experience"
+      },
+      {
+        "value": "50+",
+        "label": "Projects Completed"
+      },
+      {
+        "value": "UAE",
+        "label": "Wide Coverage"
+      },
+      {
+        "value": "24/7",
+        "label": "Support Available"
+      }
+    ],
+    "facebook": "",
+    "twitter": "",
+    "linkedin": "",
+    "instagram": ""
+  },
+  "services": [
+    {
+      "slug": "building-construction",
+      "icon": "building",
+      "title": "Building & Construction Projects",
+      "short": "Construction",
+      "summary": "Residential and commercial building works, renovation and refurbishment, and civil works support across the UAE.",
+      "overview": [
+        "STGC supports building projects from groundworks to handover, for homeowners, businesses and main contractors.",
+        "Because the same company also handles demolition, fit-out and transport, site preparation and material movement can be planned together with the building work."
+      ],
+      "scope": [
+        {
+          "title": "Residential Building Works",
+          "text": "Construction and upgrade work for villas and residential buildings."
+        },
+        {
+          "title": "Commercial Building Works",
+          "text": "Offices, retail units and other commercial premises."
+        },
+        {
+          "title": "Renovation & Refurbishment",
+          "text": "Updating existing spaces, including work in occupied buildings."
+        },
+        {
+          "title": "Civil Works Support",
+          "text": "Manpower, equipment and logistics support for civil packages."
+        }
+      ],
+      "idealFor": [
+        "Property owners and developers",
+        "Main contractors needing support",
+        "Businesses upgrading premises"
+      ],
+      "image": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1600&auto=format&fit=crop"
+    },
+    {
+      "slug": "demolition-debris-cleaning",
+      "icon": "hammer",
+      "title": "Demolition & Debris Cleaning",
+      "short": "Demolition",
+      "summary": "Professional interior and office demolition with complete debris removal and site clearance.",
+      "overview": [
+        "We strip out interiors and offices safely, including in buildings that stay open around the work area.",
+        "Debris removal and disposal are part of the job, so the site is handed back cleared and ready for the next trade."
+      ],
+      "scope": [
+        {
+          "title": "Interior Demolition Works",
+          "text": "Partitions, ceilings, flooring and fixtures removed with care for the structure."
+        },
+        {
+          "title": "Office & Commercial Demolition",
+          "text": "Strip-outs for offices, malls and commercial units."
+        },
+        {
+          "title": "Debris Removal & Waste Disposal",
+          "text": "Loading, haulage and disposal of construction waste."
+        },
+        {
+          "title": "Complete Site Clearance",
+          "text": "A cleared, swept site at handover."
+        }
+      ],
+      "idealFor": [
+        "Tenants vacating office space",
+        "Retail and mall refurbishments",
+        "Contractors preparing a site"
+      ],
+      "image": "https://images.unsplash.com/photo-1517089596392-fb9a9033e05b?q=80&w=1600&auto=format&fit=crop"
+    },
+    {
+      "slug": "interior-fit-out",
+      "icon": "paint",
+      "title": "Interior Fit-Out & Finishing",
+      "short": "Fit-Out",
+      "summary": "Complete interior solutions from wall painting to furniture installation and custom-made furniture.",
+      "overview": [
+        "We take an empty or stripped space through finishes, ceilings, flooring and furniture.",
+        "One team coordinates the trades, which keeps the sequence clear and the number of contacts low."
+      ],
+      "scope": [
+        {
+          "title": "Wall Painting & Decorative Finishes",
+          "text": "Interior painting and feature finishes."
+        },
+        {
+          "title": "Floor & Tile Installation",
+          "text": "Tiling and floor coverings for homes and workplaces."
+        },
+        {
+          "title": "Gypsum & Ceiling Works",
+          "text": "Partitions, false ceilings and bulkheads."
+        },
+        {
+          "title": "Custom-Made Furniture Solutions",
+          "text": "Furniture made to measure, plus assembly of supplied items."
+        }
+      ],
+      "idealFor": [
+        "New office set-ups",
+        "Home renovations",
+        "Teams receiving imported furniture"
+      ],
+      "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1600&auto=format&fit=crop"
+    },
+    {
+      "slug": "transport-logistics",
+      "icon": "truck",
+      "title": "Transport & Logistics Solutions",
+      "short": "Transport",
+      "summary": "Transport from 1-ton trucks to low bed trailers and container movement.",
+      "overview": [
+        "We match the vehicle to the load, from small urgent deliveries to heavy construction equipment.",
+        "Transport can be booked for a single trip or arranged on a longer contract."
+      ],
+      "scope": [
+        {
+          "title": "1 Ton, 3 Ton & 7-12 Ton Trucks",
+          "text": "General cargo and site deliveries."
+        },
+        {
+          "title": "Low Bed & Trailer Transport",
+          "text": "Heavy and oversized loads."
+        },
+        {
+          "title": "20ft & 40ft Container Transport",
+          "text": "Container movement between ports, yards and sites."
+        },
+        {
+          "title": "Construction Equipment Transport",
+          "text": "Plant and machinery moved between projects."
+        }
+      ],
+      "idealFor": [
+        "Construction and industrial sites",
+        "Importers and warehouses",
+        "Equipment owners and rental firms"
+      ],
+      "image": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1600&auto=format&fit=crop"
+    },
+    {
+      "slug": "relocation",
+      "icon": "home",
+      "title": "Relocation Services",
+      "short": "Relocation",
+      "summary": "Relocation for residential and commercial clients, including full office shifting.",
+      "overview": [
+        "We move homes and workplaces, handling furniture and equipment from the old address to the new one.",
+        "Moves are planned around your working hours to keep disruption low."
+      ],
+      "scope": [
+        {
+          "title": "Residential & Commercial Relocation",
+          "text": "Homes, shops and business premises."
+        },
+        {
+          "title": "Office Shifting & Moving Services",
+          "text": "Workstations, files and shared equipment."
+        },
+        {
+          "title": "Furniture & Equipment Relocation",
+          "text": "Dismantling, transport and reassembly."
+        },
+        {
+          "title": "Complete Relocation Solutions",
+          "text": "Planning, labour and vehicles from one provider."
+        }
+      ],
+      "idealFor": [
+        "Companies changing offices",
+        "Families moving home",
+        "Facility and operations managers"
+      ],
+      "image": "https://images.unsplash.com/photo-1600518464441-9154a4dea21b?q=80&w=1600&auto=format&fit=crop"
+    }
+  ],
+  "projects": [
+    {
+      "slug": "abu-dhabi-airport-terminal-a",
+      "title": "Abu Dhabi Airport - Terminal A",
+      "category": "Demolition",
+      "year": "2025",
+      "location": "Abu Dhabi",
+      "image": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1600&auto=format&fit=crop",
+      "description": "Large-scale demolition covering 8,000 sqm with strict noise control and safe access routes for operational offices.",
+      "facts": [
+        {
+          "value": "8,000",
+          "label": "sqm covered"
+        }
+      ],
+      "scope": [
+        "Large-scale demolition",
+        "Noise-controlled working",
+        "Safe access routes for occupied offices"
+      ],
+      "challenges": [
+        {
+          "title": "Noise restrictions",
+          "text": "Demolition was carried out under strict noise control."
+        },
+        {
+          "title": "Operational offices",
+          "text": "Safe access routes were maintained for offices that remained in use."
+        }
+      ],
+      "services": [
+        "demolition-debris-cleaning"
+      ]
+    },
+    {
+      "slug": "abu-dhabi-mall",
+      "title": "Abu Dhabi Mall",
+      "category": "Demolition",
+      "year": "2025",
+      "location": "Abu Dhabi",
+      "image": "https://images.unsplash.com/photo-1567958451986-2de427a4a0be?q=80&w=1600&auto=format&fit=crop",
+      "description": "700 sqm interior demolition with residential apartments above, completed in just 10 days with strict noise regulations.",
+      "facts": [
+        {
+          "value": "700",
+          "label": "sqm interior"
+        },
+        {
+          "value": "10",
+          "label": "days"
+        }
+      ],
+      "scope": [
+        "Interior demolition",
+        "Noise-regulated working"
+      ],
+      "challenges": [
+        {
+          "title": "Residents above",
+          "text": "Apartments above the work area meant strict noise regulations applied."
+        },
+        {
+          "title": "Short programme",
+          "text": "The work was completed in 10 days."
+        }
+      ],
+      "services": [
+        "demolition-debris-cleaning"
+      ]
+    },
+    {
+      "slug": "sky-tower-office-demolition",
+      "title": "Sky Tower Office Demolition",
+      "category": "Demolition & Relocation",
+      "year": "2024",
+      "location": "Abu Dhabi",
+      "image": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1600&auto=format&fit=crop",
+      "description": "6-floor office demolition removing furniture from 20,000+ employee workstations with continuous transport coordination.",
+      "facts": [
+        {
+          "value": "6",
+          "label": "floors"
+        },
+        {
+          "value": "20,000+",
+          "label": "workstations"
+        }
+      ],
+      "scope": [
+        "Office demolition",
+        "Workstation furniture removal",
+        "Transport coordination"
+      ],
+      "challenges": [
+        {
+          "title": "Volume of furniture",
+          "text": "Furniture from a very large number of workstations had to be removed."
+        },
+        {
+          "title": "Continuous haulage",
+          "text": "Transport was coordinated continuously to keep floors clearing."
+        }
+      ],
+      "services": [
+        "demolition-debris-cleaning",
+        "transport-logistics",
+        "relocation"
+      ]
+    },
+    {
+      "slug": "dubai-south-office-furniture",
+      "title": "Dubai South - Office Furniture Assembly",
+      "category": "Fit-Out",
+      "year": "2024",
+      "location": "Dubai",
+      "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1600&auto=format&fit=crop",
+      "description": "Assembly of imported office furniture for 7 office spaces accommodating 300 employees, completed in 15 days.",
+      "facts": [
+        {
+          "value": "7",
+          "label": "office spaces"
+        },
+        {
+          "value": "300",
+          "label": "employees"
+        },
+        {
+          "value": "15",
+          "label": "days"
+        }
+      ],
+      "scope": [
+        "Assembly of imported office furniture",
+        "Set-up across 7 office spaces"
+      ],
+      "challenges": [
+        {
+          "title": "Multiple spaces",
+          "text": "Seven office spaces were fitted within one programme."
+        },
+        {
+          "title": "Fixed timeframe",
+          "text": "Assembly was completed in 15 days."
+        }
+      ],
+      "services": [
+        "interior-fit-out"
+      ]
+    },
+    {
+      "slug": "siemens-jebel-ali",
+      "title": "Siemens Jebel Ali",
+      "category": "Debris Removal",
+      "year": "2023",
+      "location": "Dubai",
+      "image": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1600&auto=format&fit=crop",
+      "description": "7-floor debris removal project clearing construction waste with coordinated transport over one month.",
+      "facts": [
+        {
+          "value": "7",
+          "label": "floors"
+        },
+        {
+          "value": "1",
+          "label": "month"
+        }
+      ],
+      "scope": [
+        "Construction waste clearance",
+        "Coordinated transport"
+      ],
+      "challenges": [
+        {
+          "title": "Multi-storey clearance",
+          "text": "Waste was cleared from seven floors."
+        },
+        {
+          "title": "Transport scheduling",
+          "text": "Haulage was coordinated over the month-long programme."
+        }
+      ],
+      "services": [
+        "demolition-debris-cleaning",
+        "transport-logistics"
+      ]
+    },
+    {
+      "slug": "emaar-square",
+      "title": "Emaar Square",
+      "category": "Demolition",
+      "year": "2023",
+      "location": "Dubai",
+      "image": "https://images.unsplash.com/photo-1517089596392-fb9a9033e05b?q=80&w=1600&auto=format&fit=crop",
+      "description": "Complex demolition with non-operational lifts requiring manual debris transport from 7th floor, completed in 3 days.",
+      "facts": [
+        {
+          "value": "7th",
+          "label": "floor"
+        },
+        {
+          "value": "3",
+          "label": "days"
+        }
+      ],
+      "scope": [
+        "Demolition",
+        "Manual debris transport"
+      ],
+      "challenges": [
+        {
+          "title": "No working lifts",
+          "text": "Debris was carried down manually from the 7th floor."
+        },
+        {
+          "title": "Tight turnaround",
+          "text": "The work was completed in 3 days."
+        }
+      ],
+      "services": [
+        "demolition-debris-cleaning"
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "STGC handled our entire facility relocation flawlessly. Their team's professionalism and attention to detail made a complex move seem effortless.",
+      "author": "Ahmed Al Maktoum",
+      "role": "Operations Director",
+      "company": "Emirates Industrial Group"
+    },
+    {
+      "quote": "We've partnered with STGC for over 5 years on our oil field projects. Their safety record and equipment quality are unmatched in the region.",
+      "author": "Sarah Hassan",
+      "role": "Project Manager",
+      "company": "Gulf Energy Solutions"
+    },
+    {
+      "quote": "From demolition to site clearance, STGC delivered on time and within budget. They're now our go-to contractor for all major projects.",
+      "author": "Mohammed Al Farsi",
+      "role": "CEO",
+      "company": "Abu Dhabi Development Corp"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Which areas do you cover?",
+      "a": "We work across the UAE, including Abu Dhabi and Dubai."
+    },
+    {
+      "q": "Can you handle demolition and debris removal together?",
+      "a": "Yes. Debris removal, waste disposal and site clearance are part of our demolition service."
+    },
+    {
+      "q": "What vehicles are available?",
+      "a": "1 ton, 3 ton and 7-12 ton trucks, low bed and other trailers, and 20ft and 40ft container transport."
+    },
+    {
+      "q": "Do you offer short and long term contracts?",
+      "a": "Yes, from daily hire to annual contracts, with operators and maintenance available as add-ons."
+    },
+    {
+      "q": "How do I get a quote?",
+      "a": "Send the form below, message us on WhatsApp or call. We start with a consultation and a site visit."
+    }
+  ]
+}
