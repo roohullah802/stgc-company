@@ -1,0 +1,1 @@
+# stgc-company
