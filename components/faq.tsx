@@ -5,12 +5,12 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { SectionHeading } from "@/components/section-heading"
 
 export function FAQ() {
-  const { faqs } = useContent()
+  const { faqs, page } = useContent()
   if (faqs.length === 0) return null
   return (
     <section className="bg-background py-24">
       <div className="container mx-auto max-w-3xl px-4">
-        <SectionHeading eyebrow="FAQ" title="Common Questions" />
+        <SectionHeading eyebrow={page.faqEyebrow} title={page.faqTitle} />
         <Accordion type="single" collapsible>
           {faqs.map((faq) => (
             <AccordionItem key={faq.q} value={faq.q}>

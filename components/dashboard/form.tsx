@@ -1,71 +1,237 @@
 "use client"
 
-import { startTransition, useActionState, useState } from "react"
+import { fileClass, inputClass } from "@/components/dashboard/input-class"
+import { createContext, startTransition, useActionState, useCallback, useContext, useEffect, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
-import { Plus, Trash2 } from "lucide-react"
+import { AlertCircle, CheckCircle2, Plus, Trash2 } from "lucide-react"
 import { removeItem, uploadImage, type State } from "@/app/dashboard/actions"
 import { Button } from "@/components/ui/button"
+import { check, clean, isNumeric, type Errors, type Rule } from "@/lib/validate"
 
-export const inputClass =
-  "w-full rounded-md border border-border bg-background px-3 py-2 text-sm outline-none focus:border-primary"
+const FormContext = createContext<{
+  errors: Errors
+  latin: boolean
+  setError: (key: string, message: string | null) => void
+  clearRows: (name: string) => void
+}>({ errors: {}, latin: false, setError: () => {}, clearRows: () => {} })
+
+export const useFieldErrors = () => useContext(FormContext).errors
+
+type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+const controls = (root: ParentNode) => [...root.querySelectorAll<Control>("[data-rule]")]
+
+function findErrors(form: HTMLFormElement) {
+  const errors: Errors = {}
+  for (const control of controls(form)) {
+    const row = control.closest("[data-row]")
+    if (row && controls(row).every((c) => [c.dataset.blank, ""].includes(c.value.trim()))) continue
+    const problem = check(control.value, JSON.parse(control.dataset.rule!))
+    if (problem) errors[control.dataset.key!] = problem
+  }
+  return errors
+}
 
 export function ActionForm({
   action,
   submit,
+  latin = false,
+  footer,
   children,
 }: {
   action: (state: State, form: FormData) => Promise<State>
   submit: string
+  latin?: boolean
+  footer?: React.ReactNode
   children: React.ReactNode
 }) {
   const [state, run, pending] = useActionState(action, {})
-  const [busy, setBusy] = useState(false)
+  const [errors, setErrors] = useState<Errors>({})
+  const [notice, setNotice] = useState<{ bad: boolean; text: string }>()
+  const ref = useRef<HTMLFormElement>(null)
+
+  const showFirst = useCallback((found: Errors) => {
+    const first = controls(ref.current!).find((c) => found[c.dataset.key!])
+    if (!first) return
+    if (first.type === "hidden") first.parentElement?.scrollIntoView({ block: "center" })
+    else {
+      first.focus({ preventScroll: true })
+      first.scrollIntoView({ block: "center" })
+    }
+  }, [])
+
+  // messages that came back from the server
+  useEffect(() => {
+    setErrors(state.errors ?? {})
+    if (state.errors) showFirst(state.errors)
+    setNotice(state.error ? { bad: true, text: state.error } : state.ok ? { bad: false, text: state.ok } : undefined)
+  }, [state, showFirst])
+
+  const setError = useCallback((key: string, message: string | null) => {
+    setErrors((current) => {
+      if ((current[key] ?? null) === message) return current
+      const { [key]: _, ...rest } = current
+      return message ? { ...rest, [key]: message } : rest
+    })
+  }, [])
+  const clearRows = useCallback((name: string) => {
+    setErrors((current) => Object.fromEntries(Object.entries(current).filter(([key]) => !key.startsWith(`${name}.`))))
+  }, [])
 
   return (
-    <form
-      className="space-y-6"
-      onSubmit={(e) => {
-        e.preventDefault()
-        const form = e.currentTarget
-        if (form.querySelector('[data-uploading="true"]')) return setBusy(true)
-        setBusy(false)
-        const data = new FormData(form)
-        startTransition(() => run(data))
-      }}
-    >
-      {children}
-      <div className="sticky bottom-0 flex flex-wrap items-center gap-4 border-t border-border bg-background py-4">
-        <Button type="submit" size="lg" disabled={pending}>{pending ? "Saving..." : submit}</Button>
-        <p role="status" className={state.error || busy ? "text-sm text-red-400" : "text-sm text-green-400"}>
-          {busy ? "Wait for the image to finish uploading, then save again." : (state.error ?? state.ok)}
-        </p>
-      </div>
-    </form>
+    <FormContext.Provider value={{ errors, latin, setError, clearRows }}>
+      <form
+        ref={ref}
+        noValidate
+        className="space-y-6"
+        onInput={() => notice && setNotice(undefined)}
+        onSubmit={(e) => {
+          e.preventDefault()
+          const form = e.currentTarget
+          if (form.querySelector('[data-uploading="true"]')) {
+            return setNotice({ bad: true, text: "Wait for the image to finish uploading, then save again." })
+          }
+          const found = findErrors(form)
+          setErrors(found)
+          const count = Object.keys(found).length
+          if (count) {
+            showFirst(found)
+            return setNotice({ bad: true, text: count === 1 ? "Please correct the highlighted field." : `Please correct the ${count} highlighted fields.` })
+          }
+          const data = new FormData(form)
+          startTransition(() => run(data))
+        }}
+      >
+        {children}
+        <div className="sticky bottom-0 z-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border bg-background py-4 [@media(max-height:500px)]:static">
+          <Button type="submit" size="lg" disabled={pending}>{pending ? "Please wait..." : submit}</Button>
+          <p role="status" className={`flex flex-1 items-center gap-2 text-sm ${notice?.bad ? "text-red-400" : "text-green-400"}`}>
+            {notice && (notice.bad ? <AlertCircle className="size-4 shrink-0" /> : <CheckCircle2 className="size-4 shrink-0" />)}
+            {notice?.text}
+          </p>
+          {footer}
+        </div>
+      </form>
+    </FormContext.Provider>
+  )
+}
+
+function Message({ id, text }: { id: string; text?: string }) {
+  if (!text) return null
+  return (
+    <span id={id} role="alert" className="flex items-start gap-1.5 text-xs text-red-400">
+      <AlertCircle className="mt-px size-3.5 shrink-0" />
+      {text}
+    </span>
   )
 }
 
 export function Field({
-  label,
   name,
-  defaultValue,
+  rule: baseRule,
+  index,
+  defaultValue = "",
+  blank,
   hint,
   area,
-  required = true,
+  rows = 3,
+  type,
+  list,
+  autoFocus,
+  options,
+  labelClass = "",
+  className = "",
+  onValue,
 }: {
-  label: string
   name: string
+  rule: Rule
+  index?: number
   defaultValue?: string
+  blank?: string
   hint?: string
   area?: boolean
-  required?: boolean
+  rows?: number
+  type?: "password"
+  list?: string
+  autoFocus?: boolean
+  options?: { value: string; label: string }[]
+  labelClass?: string
+  className?: string
+  onValue?: (value: string) => void
 }) {
-  const props = { name, defaultValue, required, className: inputClass }
+  const { errors, latin, setError } = useContext(FormContext)
+  const rule = { ...baseRule, latin }
+  const key = index === undefined ? name : `${name}#${index}`
+  const error = errors[key]
+  const messageId = `${key}-message`
+  const choices = options ?? baseRule.options?.map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1) }))
+
+  const props = {
+    name,
+    defaultValue,
+    list,
+    autoFocus,
+    "data-rule": JSON.stringify(rule),
+    "data-key": key,
+    "data-blank": blank ?? "",
+    "aria-invalid": Boolean(error),
+    "aria-describedby": error ? messageId : undefined,
+    "aria-required": rule.required,
+    className: `${inputClass} ${isNumeric(rule.kind) ? "tabular-nums" : ""} ${rule.kind === "date" ? "[color-scheme:dark]" : ""}`,
+    onInput: (e: React.FormEvent<Control>) => {
+      const control = e.currentTarget
+      const result = clean(control.value, rule.kind)
+      if (result.value !== control.value) {
+        const caret = control instanceof HTMLSelectElement ? null : control.selectionStart
+        const removed = control.value.length - result.value.length
+        control.value = result.value
+        if (caret !== null && control instanceof HTMLInputElement) control.setSelectionRange(Math.max(0, caret - removed), Math.max(0, caret - removed))
+      }
+      // while typing: explain blocked characters at once, and clear a message as soon as it is fixed
+      if (result.problem) setError(key, result.problem)
+      else if (error) setError(key, check(control.value, rule))
+      onValue?.(control.value)
+    },
+    onBlur: (e: React.FocusEvent<Control>) => {
+      if (e.currentTarget.value.trim()) setError(key, check(e.currentTarget.value, rule))
+    },
+  }
+
   return (
-    <label className="block space-y-1.5">
-      <span className="text-sm font-medium">{label}</span>
-      {area ? <textarea rows={3} {...props} /> : <input {...props} />}
-      {hint && <span className="block text-xs text-muted-foreground">{hint}</span>}
+    <label className={`block space-y-1.5 ${className}`}>
+      <span className={`block text-sm font-medium ${labelClass}`}>
+        {rule.label}
+        {rule.required && <span className="text-primary" aria-hidden> *</span>}
+      </span>
+      {choices ? (
+        <select {...props}>
+          {!rule.required && !choices.some((c) => c.value === "") && <option value="">Not specified</option>}
+          {choices.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
+        </select>
+      ) : area ? (
+        <textarea rows={rows} {...props} />
+      ) : (
+        <input
+          type={type ?? (rule.kind === "date" ? "date" : "text")}
+          inputMode={isNumeric(rule.kind) ? (rule.kind === "amount" || rule.kind === "quantity" || rule.kind === "percent" ? "decimal" : "numeric") : rule.kind === "phone" ? "tel" : rule.kind === "email" ? "email" : undefined}
+          autoComplete={type === "password" ? "current-password" : "off"}
+          {...props}
+        />
+      )}
+      <Message id={messageId} text={error} />
+      {hint && !error && <span className="block text-xs text-muted-foreground">{hint}</span>}
     </label>
+  )
+}
+
+export function Card({ title, text, children }: { title: string; text?: string; children: React.ReactNode }) {
+  return (
+    <section className="rounded-xl border border-border bg-card/60">
+      <header className="border-b border-border px-5 py-4">
+        <h2 className="font-serif text-lg font-bold">{title}</h2>
+        {text && <p className="text-sm text-muted-foreground">{text}</p>}
+      </header>
+      <div className="space-y-5 p-5">{children}</div>
+    </section>
   )
 }
 
@@ -85,24 +251,24 @@ async function shrink(file: File) {
   return new File([blob], "photo.jpg", { type: "image/jpeg" })
 }
 
-export function ImageField({ label, name, defaultValue = "" }: { label: string; name: string; defaultValue?: string }) {
+export function ImageField({ name, rule, defaultValue = "" }: { name: string; rule: Rule; defaultValue?: string }) {
+  const { errors, setError } = useContext(FormContext)
   const [url, setUrl] = useState(defaultValue)
   const [uploading, setUploading] = useState(false)
-  const [error, setError] = useState("")
 
   async function choose(input: HTMLInputElement) {
     const file = input.files?.[0]
     if (!file) return
     setUploading(true)
-    setError("")
+    setError(name, null)
     try {
       const data = new FormData()
       data.set("file", await shrink(file))
       const result = await uploadImage(data)
       if (result.url) setUrl(result.url)
-      else setError(result.error ?? "Upload failed.")
+      else setError(name, result.error ?? "Upload failed.")
     } catch {
-      setError("Upload failed. Use a JPG, PNG or WebP photo.")
+      setError(name, "Upload failed. Use a JPG, PNG or WebP photo.")
     } finally {
       setUploading(false)
       input.value = ""
@@ -111,55 +277,63 @@ export function ImageField({ label, name, defaultValue = "" }: { label: string; 
 
   return (
     <div className="space-y-2" data-uploading={uploading}>
-      <span className="block text-sm font-medium">{label}</span>
-      {url && <img src={url} alt="" className="h-40 rounded-lg border border-border object-cover" />}
-      <input type="hidden" name={name} value={url} />
+      <span className="block text-sm font-medium">
+        {rule.label}
+        {rule.required && <span className="text-primary" aria-hidden> *</span>}
+      </span>
+      {url && <img src={url} alt="" className="h-40 max-w-full rounded-lg border border-border object-cover" />}
+      <input type="hidden" name={name} value={url} data-rule={JSON.stringify(rule)} data-key={name} />
       <input
         type="file"
+        aria-label={rule.label}
         accept="image/jpeg,image/png,image/webp"
         onChange={(e) => choose(e.currentTarget)}
-        className="block text-sm file:mr-3 file:rounded-md file:border-0 file:bg-primary file:px-4 file:py-2 file:font-medium file:text-primary-foreground"
+        className={fileClass}
       />
       {uploading && <p className="text-sm text-primary">Uploading...</p>}
-      {error && <p className="text-sm text-red-400">{error}</p>}
+      <Message id={`${name}-message`} text={errors[name]} />
     </div>
   )
+}
+
+export function useRows(name: string, initial: Record<string, string>[], blank: Record<string, string> = {}) {
+  const { clearRows } = useContext(FormContext)
+  const [rows, setRows] = useState(() => initial.map((values, id) => ({ id, values })))
+  return {
+    rows,
+    add: () => setRows((r) => [...r, { id: Math.max(-1, ...r.map((x) => x.id)) + 1, values: blank }]),
+    remove: (id: number) => {
+      clearRows(name)
+      setRows((r) => r.filter((x) => x.id !== id))
+    },
+  }
 }
 
 export function Rows({
   label,
   name,
-  fields,
+  rules,
+  area = [],
   initial,
 }: {
   label: string
   name: string
-  fields: { key: string; label: string; area?: boolean }[]
+  rules: Record<string, Rule>
+  area?: string[]
   initial: Record<string, string>[]
 }) {
-  const [rows, setRows] = useState(() => initial.map((values, id) => ({ id, values })))
-  const add = () => setRows((r) => [...r, { id: Math.max(-1, ...r.map((x) => x.id)) + 1, values: {} }])
-
+  const { rows, add, remove } = useRows(name, initial)
   return (
-    <fieldset className="space-y-3 rounded-xl border border-border p-4">
+    <fieldset className="min-w-0 space-y-3 rounded-xl border border-border p-4">
       <legend className="px-2 text-sm font-medium">{label}</legend>
-      {rows.map((row) => (
-        <div key={row.id} className="flex items-start gap-2">
-          <div className="grid flex-1 gap-2 sm:grid-cols-2">
-            {fields.map((f) => {
-              const props = {
-                name: `${name}.${f.key}`,
-                defaultValue: row.values[f.key],
-                placeholder: f.label,
-                "aria-label": f.label,
-                className: inputClass,
-              }
-              return f.area ? <textarea key={f.key} rows={2} {...props} className={`${inputClass} sm:col-span-2`} /> : <input key={f.key} {...props} />
-            })}
+      {rows.map((row, i) => (
+        <div key={row.id} data-row className="flex items-start gap-2 border-b border-border/60 pb-4">
+          <div className="grid min-w-0 flex-1 gap-3 sm:grid-cols-2">
+            {Object.entries(rules).map(([key, rule]) => (
+              <Field key={key} name={`${name}.${key}`} rule={rule} index={i} defaultValue={row.values[key]} area={area.includes(key)} rows={2} labelClass="text-xs text-muted-foreground" className={area.includes(key) || Object.keys(rules).length === 1 ? "sm:col-span-2" : ""} />
+            ))}
           </div>
-          <Button type="button" variant="ghost" size="icon" aria-label="Remove row" onClick={() => setRows((r) => r.filter((x) => x.id !== row.id))}>
-            <Trash2 />
-          </Button>
+          <Button type="button" variant="ghost" size="icon" aria-label={`Remove row ${i + 1}`} onClick={() => remove(row.id)}><Trash2 /></Button>
         </div>
       ))}
       <Button type="button" variant="outline" size="sm" onClick={add}><Plus /> Add</Button>

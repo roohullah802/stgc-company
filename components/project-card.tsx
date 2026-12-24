@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { ArrowUpRight, Calendar, MapPin } from "lucide-react"
+import { sized } from "@/lib/types"
 import type { Project } from "@/lib/types"
 
 export function ProjectCard({ project }: { project: Project }) {
@@ -10,7 +11,7 @@ export function ProjectCard({ project }: { project: Project }) {
     >
       <div
         className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-        style={{ backgroundImage: `url('${project.image}')` }}
+        style={{ backgroundImage: `url('${sized(project.image, 800)}')` }}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent" />
       <span className="absolute left-4 top-4 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">

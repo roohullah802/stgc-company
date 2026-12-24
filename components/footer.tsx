@@ -21,7 +21,7 @@ const footerLinks = {
 }
 
 export function Footer() {
-  const { settings, services } = useContent()
+  const { settings, services, page } = useContent()
   const serviceLinks = services.map((s) => ({ label: s.title, href: `/services/${s.slug}` }))
   const socialLinks = [
     { icon: Facebook, href: settings.facebook, label: "Facebook" },
@@ -55,10 +55,7 @@ export function Footer() {
                 </p>
               </div>
             </Link>
-            <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-              Your trusted partner for transport and contracting solutions across
-              the UAE. From foundation to finish — we move, we build, we clear.
-            </p>
+            <p className="text-muted-foreground text-sm leading-relaxed mb-6">{page.footerText}</p>
             <div className="flex gap-3">
               {socialLinks.map((social) => (
                 <a
@@ -83,12 +80,12 @@ export function Footer() {
             <h4 className="font-serif text-lg font-bold text-foreground mb-6">
               Our Services
             </h4>
-            <ul className="space-y-3">
+            <ul className="space-y-1">
               {serviceLinks.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-muted-foreground hover:text-primary transition-colors text-sm"
+                    className="inline-block py-1.5 text-muted-foreground hover:text-primary transition-colors text-sm"
                   >
                     {link.label}
                   </Link>
@@ -107,12 +104,12 @@ export function Footer() {
             <h4 className="font-serif text-lg font-bold text-foreground mb-6">
               Company
             </h4>
-            <ul className="space-y-3">
+            <ul className="space-y-1">
               {footerLinks.company.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-muted-foreground hover:text-primary transition-colors text-sm"
+                    className="inline-block py-1.5 text-muted-foreground hover:text-primary transition-colors text-sm"
                   >
                     {link.label}
                   </Link>
@@ -139,14 +136,14 @@ export function Footer() {
               <div className="text-muted-foreground">
                 <span className="block text-foreground font-medium">Phone:</span>
                 {[settings.phone, settings.phone2].filter(Boolean).map((phone) => (
-                  <a key={phone} href={telHref(phone)} className="block hover:text-primary transition-colors">
+                  <a key={phone} href={telHref(phone)} className="block py-1.5 hover:text-primary transition-colors">
                     {phone}
                   </a>
                 ))}
               </div>
               <p className="text-muted-foreground">
                 <span className="block text-foreground font-medium">Email:</span>
-                <a href={`mailto:${settings.email}`} className="hover:text-primary transition-colors">
+                <a href={`mailto:${settings.email}`} className="block break-words py-1.5 hover:text-primary transition-colors">
                   {settings.email}
                 </a>
               </p>
@@ -159,12 +156,12 @@ export function Footer() {
           <p className="text-muted-foreground text-sm">
             © {new Date().getFullYear()} STGC. All rights reserved.
           </p>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap justify-center gap-x-6">
             {footerLinks.legal.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}
-                className="text-muted-foreground hover:text-primary transition-colors text-sm"
+                className="inline-block py-1.5 text-muted-foreground hover:text-primary transition-colors text-sm"
               >
                 {link.label}
               </Link>

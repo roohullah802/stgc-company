@@ -18,7 +18,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { telHref, waHref } from "@/lib/types"
 
 export function Contact() {
-  const { settings, services } = useContent()
+  const { settings, services, page } = useContent()
   const serviceOptions = [...services.map((s) => s.title), "Other"]
   const contactInfo = [
     { icon: Phone, label: "Phone", value: settings.phone, href: telHref(settings.phone) },
@@ -44,7 +44,7 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="py-24 bg-card/50">
+    <section id="contact" className="overflow-x-clip py-24 bg-card/50">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -53,16 +53,9 @@ export function Contact() {
           transition={{ duration: 0.6 }}
           className="text-center max-w-3xl mx-auto mb-16"
         >
-          <span className="text-primary font-medium text-sm tracking-wider uppercase">
-            Contact Us
-          </span>
-          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-4 mb-6 text-balance">
-            Get in Touch
-          </h2>
-          <p className="text-muted-foreground text-lg leading-relaxed">
-            Ready to discuss your project? Fill out the form below or reach out 
-            directly. We respond to all inquiries within 24 hours.
-          </p>
+          <span className="text-primary font-medium text-sm tracking-wider uppercase">{page.contactEyebrow}</span>
+          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-4 mb-6 text-balance">{page.contactTitle}</h2>
+          <p className="text-muted-foreground text-lg leading-relaxed">{page.contactText}</p>
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-12">

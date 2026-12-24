@@ -6,7 +6,7 @@ import { Quote } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 
 export function Testimonials() {
-  const { testimonials } = useContent()
+  const { testimonials, page } = useContent()
   if (testimonials.length === 0) return null
   return (
     <section className="py-24 bg-card/50">
@@ -18,15 +18,9 @@ export function Testimonials() {
           transition={{ duration: 0.6 }}
           className="text-center max-w-3xl mx-auto mb-16"
         >
-          <span className="text-primary font-medium text-sm tracking-wider uppercase">
-            Testimonials
-          </span>
-          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-4 mb-6 text-balance">
-            What Our Clients Say
-          </h2>
-          <p className="text-muted-foreground text-lg leading-relaxed">
-            Trusted by leading companies across the UAE for our commitment to excellence.
-          </p>
+          <span className="text-primary font-medium text-sm tracking-wider uppercase">{page.testimonialsEyebrow}</span>
+          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-4 mb-6 text-balance">{page.testimonialsTitle}</h2>
+          <p className="text-muted-foreground text-lg leading-relaxed">{page.testimonialsText}</p>
         </motion.div>
 
         <div className="grid md:grid-cols-3 gap-8">

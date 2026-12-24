@@ -1,39 +1,24 @@
-import Link from "next/link"
-import { headers } from "next/headers"
-import { logout } from "@/app/dashboard/actions"
+import { cookies, headers } from "next/headers"
+import { DashboardSidebar, DashboardTopbar } from "@/components/dashboard/sidebar"
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 import { requireAdmin } from "@/lib/auth"
-import { Button } from "@/components/ui/button"
-
-const links = [
-  { href: "/dashboard", label: "Overview" },
-  { href: "/dashboard/projects", label: "Projects" },
-  { href: "/dashboard/services", label: "Services" },
-  { href: "/dashboard/settings", label: "Contact & Homepage" },
-  { href: "/dashboard/content", label: "Testimonials & FAQ" },
-]
+import { clerkReady } from "@/lib/clerk-config"
+import { getContent } from "@/lib/content"
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   await requireAdmin()
   const host = (await headers()).get("host") ?? ""
   const site = host.startsWith("dashboard.") ? `//${host.slice("dashboard.".length)}` : "/"
+  const open = (await cookies()).get("sidebar_state")?.value !== "false"
+  const { projects, services } = await getContent()
 
   return (
-    <div className="min-h-screen md:grid md:grid-cols-[240px_1fr]">
-      <aside className="border-b border-border bg-card p-5 md:border-b-0 md:border-r">
-        <p className="mb-6 font-serif text-xl font-bold text-primary">STGC Dashboard</p>
-        <nav className="flex flex-wrap gap-1 md:flex-col">
-          {links.map((l) => (
-            <Link key={l.href} href={l.href} className="rounded-md px-3 py-2 text-sm hover:bg-background hover:text-primary">
-              {l.label}
-            </Link>
-          ))}
-        </nav>
-        <div className="mt-6 flex gap-2">
-          <Button asChild variant="outline" size="sm"><a href={site} target="_blank">View site</a></Button>
-          <form action={logout}><Button variant="ghost" size="sm">Sign out</Button></form>
-        </div>
-      </aside>
-      <main className="mx-auto w-full max-w-4xl p-5 md:p-10">{children}</main>
-    </div>
+    <SidebarProvider defaultOpen={open}>
+      <DashboardSidebar clerk={clerkReady} site={site} counts={{ projects: projects.length, services: services.length }} />
+      <SidebarInset className="min-w-0">
+        <DashboardTopbar clerk={clerkReady} />
+        <div className="mx-auto w-full max-w-5xl p-5 md:p-10">{children}</div>
+      </SidebarInset>
+    </SidebarProvider>
   )
 }

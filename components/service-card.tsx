@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { ArrowRight, Check } from "lucide-react"
+import { sized } from "@/lib/types"
 import type { Service } from "@/lib/types"
 import { ServiceIcon } from "@/components/service-icon"
 
@@ -12,7 +13,7 @@ export function ServiceCard({ service }: { service: Service }) {
       <div className="relative h-52 overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-          style={{ backgroundImage: `url('${service.image}')` }}
+          style={{ backgroundImage: `url('${sized(service.image, 800)}')` }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent" />
         <span className="absolute bottom-3 left-6 flex size-12 items-center justify-center rounded-lg bg-primary text-primary-foreground">

@@ -22,23 +22,7 @@ export const metadata: Metadata = {
   title: 'STGC - Transport & General Contracting Company | Abu Dhabi, UAE',
   description: 'STGC delivers safe, efficient, and professional services in logistics, demolition, heavy transport, and industrial operations across the UAE.',
   keywords: ['transport', 'contracting', 'logistics', 'demolition', 'Abu Dhabi', 'UAE', 'construction', 'heavy transport', 'oil and gas'],
-  icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
-  },
+  icons: { icon: '/icon.svg' },
 }
 
 export const viewport: Viewport = {

@@ -4,7 +4,7 @@ import { useContent } from "@/components/content-provider"
 import Link from "next/link"
 import { ChevronRight, MessageCircle, Phone } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { telHref, waHref } from "@/lib/types"
+import { sized, telHref, waHref } from "@/lib/types"
 
 export function DetailHero({
   image,
@@ -23,13 +23,13 @@ export function DetailHero({
 }) {
   return (
     <header className="relative flex min-h-[65vh] items-end overflow-hidden">
-      <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url('${image}')` }} />
+      <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url('${sized(image, 1920)}')` }} />
       <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background/40" />
       <div className="container relative mx-auto px-4 pb-14 pt-32">
         <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-          <Link href="/" className="hover:text-primary">Home</Link>
+          <Link href="/" className="py-2 hover:text-primary">Home</Link>
           <ChevronRight className="size-4" />
-          <Link href={anchor} className="hover:text-primary">{section}</Link>
+          <Link href={anchor} className="py-2 hover:text-primary">{section}</Link>
           <ChevronRight className="size-4" />
           <span aria-current="page" className="text-foreground">{title}</span>
         </nav>

@@ -21,10 +21,10 @@ export function ItemList({
       {items.length === 0 && <p className="text-muted-foreground">Nothing here yet.</p>}
       <ul className="space-y-3">
         {items.map((item) => (
-          <li key={item.slug} className="flex items-center gap-4 rounded-xl border border-border bg-card p-3">
-            <img src={item.image} alt="" className="size-16 rounded-lg object-cover" />
+          <li key={item.slug} className="flex items-center gap-2 rounded-xl sm:gap-4 border border-border bg-card p-3">
+            <img src={item.image} alt="" className="size-12 shrink-0 sm:size-16 rounded-lg object-cover" />
             <div className="min-w-0 flex-1">
-              <p className="truncate font-medium">{item.title}</p>
+              <p className="break-words font-medium leading-snug sm:truncate">{item.title}</p>
               <p className="truncate text-sm text-muted-foreground">{item.detail}</p>
             </div>
             <Button asChild variant="ghost" size="icon">

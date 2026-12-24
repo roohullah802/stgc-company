@@ -1,5 +1,6 @@
 import { saveSettings } from "@/app/dashboard/actions"
 import { ActionForm, Field, ImageField, Rows } from "@/components/dashboard/form"
+import { factRules, settingsRules } from "@/lib/rules"
 import { getContent } from "@/lib/content"
 
 export default async function SettingsPage() {
@@ -10,25 +11,25 @@ export default async function SettingsPage() {
       <ActionForm action={saveSettings} submit="Save changes">
         <h2 className="font-serif text-xl font-bold">Contact details</h2>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Main phone" name="phone" defaultValue={s.phone} />
-          <Field label="Second phone" name="phone2" defaultValue={s.phone2} required={false} />
-          <Field label="WhatsApp number" name="whatsapp" defaultValue={s.whatsapp} hint="With country code, e.g. 971501234567" />
-          <Field label="Email" name="email" defaultValue={s.email} />
-          <Field label="Address" name="address" defaultValue={s.address} />
-          <Field label="Working hours" name="hours" defaultValue={s.hours} />
+          <Field name="phone" rule={settingsRules.phone} defaultValue={s.phone} />
+          <Field name="phone2" rule={settingsRules.phone2} defaultValue={s.phone2} />
+          <Field name="whatsapp" rule={settingsRules.whatsapp} defaultValue={s.whatsapp} hint="With country code, e.g. 971501234567" />
+          <Field name="email" rule={settingsRules.email} defaultValue={s.email} />
+          <Field name="address" rule={settingsRules.address} defaultValue={s.address} />
+          <Field name="hours" rule={settingsRules.hours} defaultValue={s.hours} />
         </div>
         <h2 className="font-serif text-xl font-bold">Homepage top section</h2>
-        <Field label="Small badge" name="heroBadge" defaultValue={s.heroBadge} />
-        <Field label="Headline (first part)" name="heroTitle" defaultValue={s.heroTitle} />
-        <Field label="Headline (highlighted part)" name="heroHighlight" defaultValue={s.heroHighlight} required={false} />
-        <Field label="Headline (last part)" name="heroTitleEnd" defaultValue={s.heroTitleEnd} required={false} />
-        <Field label="Intro text" name="heroText" defaultValue={s.heroText} area />
-        <ImageField label="Background photo" name="heroImage" defaultValue={s.heroImage} />
-        <Rows label="Statistics" name="stats" initial={s.stats} fields={[{ key: "value", label: "Number" }, { key: "label", label: "Label" }]} />
+        <Field name="heroBadge" rule={settingsRules.heroBadge} defaultValue={s.heroBadge} />
+        <Field name="heroTitle" rule={settingsRules.heroTitle} defaultValue={s.heroTitle} />
+        <Field name="heroHighlight" rule={settingsRules.heroHighlight} defaultValue={s.heroHighlight} />
+        <Field name="heroTitleEnd" rule={settingsRules.heroTitleEnd} defaultValue={s.heroTitleEnd} />
+        <Field name="heroText" rule={settingsRules.heroText} defaultValue={s.heroText} area />
+        <ImageField name="heroImage" rule={settingsRules.heroImage} defaultValue={s.heroImage} />
+        <Rows label="Statistics" name="stats" initial={s.stats} rules={factRules} />
         <h2 className="font-serif text-xl font-bold">Social media links</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           {(["facebook", "twitter", "linkedin", "instagram"] as const).map((k) => (
-            <Field key={k} label={k[0].toUpperCase() + k.slice(1)} name={k} defaultValue={s[k]} required={false} hint="Leave empty to hide" />
+            <Field key={k} name={k} rule={settingsRules[k]} defaultValue={s[k]} hint="Leave empty to hide" />
           ))}
         </div>
       </ActionForm>

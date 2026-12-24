@@ -8,7 +8,7 @@ import { telHref } from "@/lib/types"
 import Link from "next/link"
 
 export function CTASection() {
-  const { settings } = useContent()
+  const { settings, page } = useContent()
   return (
     <section className="py-24 bg-background relative overflow-hidden">
       {/* Background Pattern */}
@@ -30,19 +30,12 @@ export function CTASection() {
           className="max-w-4xl mx-auto text-center"
         >
           <div className="bg-card border border-border rounded-2xl p-8 md:p-12 lg:p-16">
-            <span className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/20 rounded-full text-primary text-sm font-medium mb-6">
-              Start Your Project Today
-            </span>
+            <span className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/20 rounded-full text-primary text-sm font-medium mb-6">{page.ctaEyebrow}</span>
             
-            <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6 text-balance">
-              Need Reliable Contracting &{" "}
-              <span className="text-primary">Transport Services?</span>
-            </h2>
+            <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6 text-balance">{page.ctaTitle}{" "}
+              <span className="text-primary">{page.ctaHighlight}</span></h2>
             
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
-              Contact us today for a free consultation and quote. Our team is ready 
-              to help you with your next project, big or small.
-            </p>
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-8 leading-relaxed">{page.ctaText}</p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" className="text-base" asChild>

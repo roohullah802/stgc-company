@@ -6,7 +6,7 @@ import { ProjectCard } from "@/components/project-card"
 import { SectionHeading } from "@/components/section-heading"
 
 export function Projects() {
-  const { projects } = useContent()
+  const { projects, page } = useContent()
   const [filter, setFilter] = useState("All")
   const filters = ["All", ...new Set(projects.flatMap((p) => p.category.split("&").map((c) => c.trim())))]
   const visible = projects.filter((p) => filter === "All" || p.category.includes(filter))
@@ -15,9 +15,9 @@ export function Projects() {
     <section id="projects" className="bg-background py-24">
       <div className="container mx-auto px-4">
         <SectionHeading
-          eyebrow="Our Work"
-          title="Recent Projects & Experience"
-          text="Work delivered in Abu Dhabi and Dubai. Select a project to see its scope and site conditions."
+          eyebrow={page.projectsEyebrow}
+          title={page.projectsTitle}
+          text={page.projectsText}
         />
         <div className="mb-10 flex flex-wrap justify-center gap-3">
           {filters.map((f) => (

@@ -18,3 +18,9 @@ node_modules
 
 # Local dashboard data
 /data/
+
+# Private sample documents
+/generate_formats/
+
+# Firebase key file
+*firebase-adminsdk*.json
